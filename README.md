@@ -1,73 +1,113 @@
-# React + TypeScript + Vite
+# 🛒 Products SPA — Laboratorio 2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación **SPA (Single Page Application)** desarrollada con **React + Vite + TypeScript + TailwindCSS**, que permite **gestionar productos** utilizando la [FakeStore API](https://fakestoreapi.com).  
 
-Currently, two official plugins are available:
+Incluye listado, búsqueda, paginación, creación, edición y eliminación con **UI optimista**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- ⚛️ **React 19**
+- ⚡ **Vite 7**
+- 🟦 **TypeScript**
+- 🎨 **TailwindCSS 4**
+- 🔀 **React Router DOM**
+- 🌐 **Fetch API** nativo para peticiones HTTP
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📂 Estructura principal del proyecto
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## ⚙️ Instalación y ejecución local
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/leotedd/laboratorio2.git
+   cd laboratorio2
+Instalar dependencias:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+
+Ejecutar en modo desarrollo:
+
+npm run dev
+
+
+Abrir en el navegador:
+
+http://localhost:5173
+🛠️ Scripts disponibles
+
+npm run dev → Inicia el servidor de desarrollo.
+
+npm run build → Compila la aplicación en modo producción (carpeta dist/).
+
+npm run preview → Sirve el build localmente para pruebas.
+
+npm run lint → Ejecuta ESLint para verificar el código.
+
+📌 Funcionalidades
+
+📃 Pantalla principal (/)**:
+
+Listado de productos con ID, Imagen, Título y Precio.
+
+Botones para Editar (modal con formulario) y Eliminar (modal de confirmación).
+
+Barra de búsqueda por título.
+
+Paginación en cliente (8 productos por página).
+
+➕ Ruta /nuevo:
+
+Formulario para crear productos con título, precio, descripción, categoría e imagen (URL).
+
+Crea el producto con optimistic UI y redirige al inicio.
+
+✅ Validaciones mínimas:
+
+title requerido.
+
+price > 0.
+
+🔄 Estados de UI:
+
+Loading y manejo de errores.
+
+Rollback en caso de error en edición/eliminación.
+
+🔗 Endpoints usados
+
+GET /products → Obtener lista de productos.
+
+POST /products → Crear producto.
+
+PUT /products/:id → Editar producto.
+
+DELETE /products/:id → Eliminar producto.
+
+ℹ️ Nota: La FakeStore API simula las operaciones de escritura (POST, PUT, DELETE). Los cambios no se persisten en el servidor, pero se mantienen en el estado del frontend gracias al manejo de optimistic UI.
+
+🌐 Deploy en Netlify
+
+El proyecto está desplegado en Netlify y disponible en el siguiente enlace:
+
+👉 Products SPA en Netlify
+
+Configuración utilizada
+
+Build command: npm run build
+
+Publish directory: dist
+
+👨‍💻 Autor
+
+Proyecto desarrollado por Teddy Leonardo Hernández Pérez
+📧 teddy.hernandezp02@gmail.com
+
+🌐 GitHub: leoteddgit 
